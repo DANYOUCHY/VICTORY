@@ -26,7 +26,8 @@ def post_date(t):
 
 posts, pages = [], []
 for f in sorted(glob.glob(os.path.join(root, '**', 'index.html'), recursive=True)):
-    rel = os.path.relpath(os.path.dirname(f), root)
+    # URLs always use '/', also when this runs on Windows (os.sep there is a backslash).
+    rel = os.path.relpath(os.path.dirname(f), root).replace(os.sep, '/')
     if rel.startswith(('wp-', 'thanks', 'blog/')) or re.match(r'^blog/\d+$', rel):
         continue
     t = open(f, encoding='utf-8', errors='ignore').read()
@@ -47,14 +48,14 @@ def urlset(items):
 def newest(items):
     return max((d for _, d in items if d), default=datetime.now(timezone.utc).strftime('%Y-%m-%d'))
 
-open(os.path.join(root, 'post-sitemap1.xml'), 'w', encoding='utf-8').write(urlset(posts))
-open(os.path.join(root, 'page-sitemap1.xml'), 'w', encoding='utf-8').write(urlset(pages))
+open(os.path.join(root, 'post-sitemap1.xml'), 'w', encoding='utf-8', newline='\n').write(urlset(posts))
+open(os.path.join(root, 'page-sitemap1.xml'), 'w', encoding='utf-8', newline='\n').write(urlset(pages))
 index = ('<?xml version="1.0" encoding="UTF-8"?>\n'
          '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
          '<sitemap>\n<loc>%s/post-sitemap1.xml</loc>\n<lastmod>%s</lastmod>\n</sitemap>\n'
          '<sitemap>\n<loc>%s/page-sitemap1.xml</loc>\n<lastmod>%s</lastmod>\n</sitemap>\n'
          '</sitemapindex>\n') % (BASE, newest(posts), BASE, newest(pages))
-open(os.path.join(root, 'sitemaps.xml'), 'w', encoding='utf-8').write(index)
-open(os.path.join(root, 'robots.txt'), 'w', encoding='utf-8').write(
+open(os.path.join(root, 'sitemaps.xml'), 'w', encoding='utf-8', newline='\n').write(index)
+open(os.path.join(root, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(
     'User-agent: *\nDisallow: /wp-admin/\n\nSitemap: %s/sitemaps.xml\n' % BASE)
 print('posts:', len(posts), '| pages:', len(pages))
