@@ -82,7 +82,7 @@ if (getenv('VICTORY_COMMENTS_DRYRUN')) {
     file_put_contents(STORE . '/last-contact.txt', $body);
     $ok = true;
 } else {
-    $ok = mail(TO, $subject, $body, $headers);
+    $ok = mail(TO, $subject, $body, $headers, '-fvictory@victory.org.il');
 }
 if (!$ok) {
     // keep it so nothing is lost, then still thank the visitor

@@ -48,7 +48,7 @@ $lines[] = '----- END DATA -----';
 $subject = '=?UTF-8?B?' . base64_encode('תגובות לאתר victory.org.il – ' . date('m/Y')) . '?=';
 $headers = "From: " . FROM . "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nMIME-Version: 1.0";
 $ok = getenv('VICTORY_COMMENTS_DRYRUN') ? (bool)file_put_contents(STORE . '/last-digest.txt', implode("\n", $lines))
-                                        : mail(TO, $subject, implode("\n", $lines), $headers);
+                                        : mail(TO, $subject, implode("\n", $lines), $headers, '-fvictory@victory.org.il');
 
 if ($ok) {
     if (is_file($batch . '.tmp')) rename($batch . '.tmp', $batch);
