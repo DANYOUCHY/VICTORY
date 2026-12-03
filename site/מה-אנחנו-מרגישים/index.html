@@ -101,7 +101,16 @@ body.pojo-a11y-focusable a:focus{ outline-style: solid !important;	outline-width
 #pojo-a11y-toolbar .pojo-a11y-toolbar-overlay{ background-color: #ffffff;}
 #pojo-a11y-toolbar .pojo-a11y-toolbar-overlay ul.pojo-a11y-toolbar-items li.pojo-a11y-toolbar-item a, #pojo-a11y-toolbar .pojo-a11y-toolbar-overlay p.pojo-a11y-toolbar-title{ color: #333333;}
 #pojo-a11y-toolbar .pojo-a11y-toolbar-overlay ul.pojo-a11y-toolbar-items li.pojo-a11y-toolbar-item a.active{ background-color: #4054b2;	color: #ffffff;}
-@media (max-width: 767px) { #pojo-a11y-toolbar { top: 50px !important; } }</style>		<script>
+@media (max-width: 767px) { #pojo-a11y-toolbar { top: 50px !important; } }
+/* The button stays on screen above every layer, also if the shared style file is missing */
+#pojo-a11y-toolbar{ position: fixed !important; z-index: 2147483600 !important; display: block !important; visibility: visible !important; opacity: 1 !important;}
+#pojo-a11y-toolbar.pojo-a11y-toolbar-left:not(.pojo-a11y-toolbar-open){ left: -180px;}
+#pojo-a11y-toolbar .pojo-a11y-toolbar-toggle{ position: absolute; left: 180px;}
+#pojo-a11y-toolbar .pojo-a11y-toolbar-overlay{ width: 180px;}
+/* Grayscale on the body made the fixed button scroll away with the page; on the root it does not */
+body.pojo-a11y-grayscale{ filter: none !important; -webkit-filter: none !important;}
+html:has(body.pojo-a11y-grayscale){ filter: grayscale(1);}
+</style>		<script>
 document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
 </script>
 <meta name="generator" content="Elementor 4.3.5; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
