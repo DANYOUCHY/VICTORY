@@ -105,12 +105,14 @@ def esc(s):
 def items_html(pics, indexes):
     from PIL import Image
     out = []
-    for i in indexes:
+    for n, i in enumerate(indexes):
         p = pics[i]
+        # speed (09.12.2026): pictures after the first four in a row load only when near the screen
+        lazy = ' loading="lazy"' if n >= 4 else ''
         thumb = URL_DIR + p['file'] + '-600.webp'
         w, h = Image.open(os.path.join(OUT_DIR, p['file'] + '-600.webp')).size
         out.append(f'<a class="lp-item" href="{URL_DIR}{original(p)}" data-i="{i}" data-elementor-open-lightbox="no">'
-                   f'<img src="{thumb}" width="{w}" height="{h}" alt="{esc(p["alt"])}" decoding="async" draggable="false"></a>')
+                   f'<img src="{thumb}" width="{w}" height="{h}" alt="{esc(p["alt"])}"{lazy} decoding="async" draggable="false"></a>')
     return ''.join(out)
 
 
