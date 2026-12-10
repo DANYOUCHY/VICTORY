@@ -14,6 +14,7 @@
     "cache_note": "<!-- WP Fastest Cache file was created in 1.832 seconds, on 29/10/2026 @ 08:54 -->",
     "sby_flags": "resizeDisable",
     "sby_postid": "61",
-    "blog_page": 13
+    "blog_page": 13,
+    "robots": "noindex, follow"
   }
 }
