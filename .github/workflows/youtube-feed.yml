@@ -26,10 +26,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the channel feed
-        run: curl -sSfL "https://www.youtube.com/feeds/videos.xml?channel_id=UCcszsZ1SGDe5uRXQoooU8vQ" -o feed.xml
+        # YouTube's feed sometimes answers 503 for a while. Retry for about 5 minutes;
+        # if it is still down, keep the current list and try again in the next run (no failure email).
+        id: feed
+        run: |
+          if curl -sSfL --retry 6 --retry-all-errors --retry-delay 45 "https://www.youtube.com/feeds/videos.xml?channel_id=UCcszsZ1SGDe5uRXQoooU8vQ" -o feed.xml; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The YouTube feed did not answer; the sidebar list stays as it is until the next run."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Update pages
+        if: steps.feed.outputs.ok == 'true'
         run: python3 tools/youtube_feed.py site feed.xml && rm feed.xml
       - name: Commit
+        if: steps.feed.outputs.ok == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
